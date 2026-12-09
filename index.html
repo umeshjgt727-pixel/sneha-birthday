@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7a9c9">
+<title>Happy Birthday Sneha 🎀</title>
+<style>
+:root{--pink:#f7a9c9;--deep:#b83270;--pale:#fff0f6;--gold:#ffd76a;--ink:#71334f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at top,#fffafd,#ffe3ef 58%,#f7b6d0);color:var(--ink);overflow-x:hidden}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:min(100%,450px);min-height:610px;background:rgba(255,255,255,.88);border:1px solid white;border-radius:28px;padding:28px 22px;box-shadow:0 18px 55px #b8327026;text-align:center;position:relative;overflow:hidden}
+.sparkle{font-size:22px;letter-spacing:8px;color:#e99ab9}
+h1{font-size:clamp(2.1rem,9vw,3rem);line-height:1.12;margin:18px 0 10px;color:var(--deep)}
+.sub{font-family:Arial,sans-serif;font-size:14px;line-height:1.75;color:#92506e}
+.cake{font-size:78px;margin:22px 0 12px;filter:drop-shadow(0 6px 5px #f5c0d5)}
+button{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#e85d99,#b83270);color:white;font-size:16px;font-weight:700;box-shadow:0 8px 18px #d875a566;cursor:pointer;margin-top:18px}
+button:active{transform:scale(.97)}
+.wish{display:none;margin:22px auto 0;max-width:345px;font-family:Arial,sans-serif;font-size:15px;line-height:1.85;color:#71334f}
+.wish.show{display:block;animation:rise .7s ease both}
+.page{display:none}.page.active{display:block;animation:rise .65s ease both}
+.balloon{position:absolute;bottom:-130px;width:46px;height:60px;border-radius:50% 50% 45% 45%;opacity:0;pointer-events:none}
+.balloon:after{content:"";position:absolute;bottom:-8px;left:18px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid currentColor}
+.balloon:before{content:"";position:absolute;top:59px;left:22px;width:1px;height:70px;background:#c98aa7}
+.balloon.pop{animation:floatUp 3.8s ease-out forwards}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}75%{opacity:1}100%{transform:translateY(-780px) rotate(18deg);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.divider{width:72px;height:3px;border-radius:4px;background:#f1a6c5;margin:18px auto}
+.poem{font-size:19px;line-height:1.9;color:#8f315c;margin:22px 0}
+.back{background:transparent;color:#b83270;border:1px solid #e9a2c0;box-shadow:none;margin-left:8px}
+.small{font-family:Arial,sans-serif;font-size:12px;color:#a46b85;margin-top:22px}
+@media(max-width:380px){.card{padding:24px 16px;min-height:590px}.poem{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="card" id="card">
+  <section class="page active" id="page1">
+    <div class="sparkle">✦ ✧ ✦</div>
+    <h1>Happy Birthday<br>Sneha! 🎀</h1>
+    <p class="sub">A little surprise made just to wish you a beautiful day.</p>
+    <div class="cake">🎂</div>
+    <p class="sub">Ready for your birthday surprise?</p>
+    <button id="surpriseBtn">Open Your Surprise 🎈</button>
+    <div class="wish" id="wish">
+      <strong>Many many happy returns of the day! 🌷</strong><br>
+      May your day be filled with happiness, laughter and beautiful moments.
+      Keep smiling, keep learning and keep achieving your dreams.
+      Have a wonderful year ahead! 😊
+      <br><button id="nextBtn">Next Page 💗</button>
+    </div>
+  </section>
+
+  <section class="page" id="page2">
+    <div class="sparkle">🌸 ✧ 🌸</div>
+    <h1>Ek Pyari Si Dosti</h1>
+    <div class="divider"></div>
+    <div class="poem">
+      Na mile hain kabhi, na mulaqaat hui,<br>
+      Phir bhi baaton se ek pehchaan hui.<br><br>
+      Teri baaton se kuch naya seekha hai,<br>
+      Har chhoti galti ko sudhaarna seekha hai.<br><br>
+      Tu hamesha apne sapno ko paati rahe,<br>
+      Zindagi ke har mod par muskurati rahe.<br><br>
+      Dosti ka ye chhota sa rishta khaas rahe,<br>
+      Teri zindagi khushiyon ke aas-paas rahe.
+    </div>
+    <div class="divider"></div>
+    <p class="sub"><em>May we always stay good friends, and may your smile never fade.</em> 💕</p>
+    <button class="back" id="backBtn">← Back</button>
+    <p class="small">A small friendship wish, with best wishes.</p>
+  </section>
+</main>
+</div>
+<script>
+const card=document.getElementById('card');
+const colors=['#f06fa6','#ffc857','#b99ae8','#82c9d9','#ff9fba','#d78bb8'];
+function releaseBalloons(){
+  for(let i=0;i<20;i++){
+    const b=document.createElement('div');
+    const color=colors[i%colors.length];
+    b.className='balloon pop';b.style.background=color;b.style.color=color;
+    b.style.left=(3+Math.random()*90)+'%';
+    b.style.animationDelay=(Math.random()*.9)+'s';
+    b.style.transform='scale('+(0.7+Math.random()*.6)+')';
+    card.appendChild(b);setTimeout(()=>b.remove(),5000);
+  }
+}
+document.getElementById('surpriseBtn').addEventListener('click',()=>{
+  releaseBalloons();
+  document.getElementById('wish').classList.add('show');
+  document.getElementById('surpriseBtn').style.display='none';
+});
+document.getElementById('nextBtn').addEventListener('click',()=>{
+  document.getElementById('page1').classList.remove('active');
+  document.getElementById('page2').classList.add('active');
+});
+document.getElementById('backBtn').addEventListener('click',()=>{
+  document.getElementById('page2').classList.remove('active');
+  document.getElementById('page1').classList.add('active');
+});
+</script>
+</body>
+</html>
